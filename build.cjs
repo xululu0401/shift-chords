@@ -1,0 +1,1 @@
+const fs=require('node:fs');const p=__dirname;let s=fs.readFileSync(p+'/template.html','utf8');s=s.replace('/*CORE*/',()=>fs.readFileSync(p+'/core.js','utf8')).replace('/*UI*/',()=>fs.readFileSync(p+'/ui.js','utf8'));fs.writeFileSync(p+'/index.html',s);console.log('Built',Buffer.byteLength(s),'bytes');
